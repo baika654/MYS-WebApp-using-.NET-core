@@ -1,0 +1,74 @@
+﻿@model MyMVCApplication.Models.MYSAppModel
+
+@{
+}
+
+<div class="DefineMYSHeight">
+    <div class="MYSPageBand">
+
+    </div>
+    <div class="MYSPageMain">
+        <div class="ProcessTitle">Workbooks to compare:</div>
+        <div class="TextBoxBlock">
+            <div class="KeepLeft">Answer Template:</div>
+            <div class="InputTextBox" id="templateFileTextBox">@if (Model != null)
+            {@Html.Raw(Model.TemplateFile);
+        }</div>
+            <div class="TextIconImage IconPadding">
+                <!---<img src="/Images/file-excel-alt-256(1).png" align="middle" alt="Excel Icon">-->
+                <form method="post" enctype="multipart/form-data" action="\Home\UpLoadTemplateFile">
+                    <input type="file" style="display:none;" id="templateFileHiddenButton" name="templateFilesToUpload" accept=".xls*">
+                    <div>
+                        <button id="SelectTemplateButton" onclick="document.getElementById(`templateFileHiddenButton`).click()" class="TemplateButton" type="button"><img src="~/images/file-excel-alt-256(1).png" align="middle" alt="Excel Icon"></button>
+                    </div>
+                    <input type="submit" value="Upload" id="templateFileHiddenSubmit" />
+                </form>
+            </div>
+        </div>
+        <div class="TextBoxBlock">
+            <div class="KeepLeft">Student Files:</div>
+            <div class="InputTextBox" id="studentFileTextBox">@if (Model != null)
+            {@Html.Raw(String.Join(" + ", Model.FilesToProcess));
+        }</div>
+            <div class="TextIconImage IconPadding">
+                <!---<img  src="/Images/folder-outline-filled.gif" alt="Folder Icon">-->
+                <form method="post" enctype="multipart/form-data" action="\Home\UpLoadStudentFiles">
+
+                    <input type="file" style="display:none;" id="studentFileHiddenButton" name="studentFilesToUpload" accept=".xls*" multiple />
+                    <input type="submit" value="Upload" id="studentFileHiddenSubmit" />
+
+                </form>
+            </div>
+            <div>
+                <button id="SelectFolderButton" class="FolderButton" onclick="document.getElementById(`studentFileHiddenButton`).click()" type="button"><img src="~/images/folder-outline-filled.gif" alt="Folder Icon"></button>
+            </div>
+
+        </div>
+        <div class="ProcessTitle">Progress:</div>
+        <div class="MYSOutputWindow" id="MYSOutputWindowID">
+            <ul id="messagesList"></ul>
+        </div>
+        <div class="ProcessOptions">
+            <div class="ProcessTitle">Processing Options</div>
+
+            <form method="post" action="\Home\OnProcessOptionChange" class="RadioButtonAttributes">
+
+                <input type="radio" id="all_mode" name="mode" value="all" onchange="{ document.getElementById(`all_mode`).checked=true; this.form.submit();  }"><label for="all">All Sheets</label>
+
+
+                <input type="radio" id="highlighted_mode" name="mode" value="highlighted" onchange="{ document.getElementById(`highlighted_mode`).checked = true; this.form.submit(); }"><label for="highlighted">Highlighted Sheets</label>
+
+
+            </form>
+            <form method="post" action="\Home\StartProcessing" style="display: inline-block">
+                <button id="ProcessButton" type="button" onclick="this.form.submit()">Process</button>
+            </form>
+            <form method="get" action="\Home\Download" style="display: inline-block">
+                <input type="button" id="download_button" value="Download" onclick="this.form.submit()" @if ((Model!=null ) & (Model.canDownload == true)) { @Html.Raw( "")} else  {@Html.Raw( "disabled")}  >
+            </form>
+        </div>
+    </div>
+
+</div>
+<script src="~/js/signalr/dist/browser/signalr.js"></script>
+<script src="~/js/chat.js"></script>

@@ -1,0 +1,56 @@
+﻿
+
+
+<link rel="stylesheet" href="~/css/Amazon.css" />
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+@model MyMVCApplication.Models.Login
+<div class="container-height">
+    @if ((ViewData["TryLoggingInAgain"] != null )&&(ViewData["TryLoggingInAgain"].Equals("t"))) 
+        {
+            <div class="a-section a-box-width a-box-top-margin">
+                <div id="auth-error-message-box" class="a-box a-alert a-alert-error auth-server-side-message-box a-spacing-base" aria-live="assertive" role="alert">
+                    <div class="a-box-inner a-alert-container">
+                        <h4 class="a-alert-heading">There was a problem</h4><i class="a-icon a-icon-alert"></i>
+                        <div class="a-alert-content">
+                            <ul class="a-unordered-list a-nostyle a-vertical a-spacing-none">
+
+                                <li>
+                                    <span class="a-list-item">
+                                        The username or password is wrong. Try again.
+                                    </span>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    } else
+    {
+            <div class="a-box-top-margin">
+
+            </div>
+    }
+    <div class="loginbox">
+        <img src="/images/LoginHead.png" alt="Alternate Text" class="user" />
+        <h2>Log In here</h2>
+
+        @using (Html.BeginForm("Subscribe", "Home", FormMethod.Post))
+        {
+            @Html.Label("Email", null, new { @class = "lblemail" })
+            @Html.TextBoxFor(Model => Model.EmailId, new { placeholder = "Enter Email", @class = "txtemail" })
+
+            @Html.Label("Password", null, new { @class = "lblpass" })
+
+            @Html.TextBoxFor(Model => Model.PassWordString, new { placeholder = "**********", @class = "txtemail" })
+            <!--   <button class="btnsubmit">Sign In</button>   -->
+            <button type="submit" class="btnsubmit">Sign In</button>
+            @Html.ActionLink("Password Forget", "something", new { @class = "btnforget" })
+        }
+
+    </div>
+</div>
